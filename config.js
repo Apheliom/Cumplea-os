@@ -8,9 +8,9 @@ window.TOUR_CONFIG = {
   honoreeName: "ANDRI",
   tourTitle: "THE ANDRI WORLD TOUR",
   tourSubtitle: "DANGEROUS • HISTORY • BIRTHDAY EDITION",
-  tourDate: "17 DE DICIEMBRE • VIP EDITION",
+  tourDate: "18 DE DICIEMBRE • VIP EDITION",
   tourCity: "WORLDWIDE ARENA",
-  passSerial: "MJ-VIP-1712-2026",
+  passSerial: "MJ-VIP-1812-2026",
 
   soundEffects: {
     shutter: null,
@@ -320,7 +320,7 @@ window.TOUR_CONFIG = {
       image: "./images/Sola 4.jpeg",
       magazine: "TIME",
       headline: "ANDRI: REINA ABSOLUTA DE ESTE TOUR",
-      date: "17 DE DICIEMBRE",
+      date: "18 DE DICIEMBRE",
       anecdote: "¡Feliz cumpleaños, mi amor! Que este nuevo año supere cualquier récord y te regale toda la alegría que mereces."
     }
   ],
@@ -337,17 +337,17 @@ window.TOUR_CONFIG = {
   },
 
   encore: {
-    badge: "FINAL ENCORE • 17 DE DICIEMBRE",
+    badge: "FINAL ENCORE • 18 DE DICIEMBRE",
     title: "Querida Andri,",
     paragraphs: [
-      "Hoy 17 de diciembre las luces del estadio se encienden únicamente para celebrar tu vida. Quise armar esta gira de Michael Jackson para ti porque, al igual que los espectáculos que hacen historia, tú llegaste a mi vida para transformarla en algo inolvidable.",
+      "Hoy 18 de diciembre las luces del estadio se encienden únicamente para celebrar tu vida. Quise armar esta gira de Michael Jackson para ti porque, al igual que los espectáculos que hacen historia, tú llegaste a mi vida para transformarla en algo inolvidable.",
       "Gracias por tu ternura, tu sonrisa, tu forma tan única de querer y por cada momento que compartimos juntos. Deseo que este nuevo año de vida te traiga salud, sueños cumplidos y muchísimas razones para seguir bailando juntos."
     ],
     signature: "Con todo mi amor, tu fan #1 para siempre.",
     coupon: {
       title: "GOLDEN TICKET • REGALO SORPRESA",
-      description: "Válido por una cita especial y celebración épica juntos este 17 de diciembre (sin fecha de caducidad).",
-      code: "ANDRI-1712-LOVE"
+      description: "Válido por una cita especial y celebración épica juntos este 18 de diciembre (sin fecha de caducidad).",
+      code: "ANDRI-1812-LOVE"
     }
   }
 };
