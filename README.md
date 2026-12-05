@@ -1,6 +1,6 @@
 # The Andri World Tour
 
-Regalo web temático de Michael Jackson (17 de diciembre) 100% estático (HTML5 + Tailwind CDN + Vanilla JS).
+Regalo web temático de Michael Jackson (18 de diciembre) 100% estático (HTML5 + Tailwind CDN + Vanilla JS).
 
 ## Despliegue rápido en GitHub Pages
 1. Sube esta carpeta a un repositorio en GitHub.
