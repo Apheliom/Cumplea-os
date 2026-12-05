@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Andri World Tour • VIP Birthday Experience</title>
+
+  <!-- Google Fonts: Cinzel Decorative, Bebas Neue, Cormorant Garamond, Montserrat, Space Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,600;1,500;1,700&family=Montserrat:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Librerías Gratuitas CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="bg-[#050507] text-slate-100 antialiased selection:bg-amber-400 selection:text-black custom-glove-active">
+
+  <!-- Easter Egg 1: Cursor Guante Blanco con Lentejuelas -->
+  <div id="glove-cursor" aria-hidden="true">
+    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M22 30V13C22 10.8 23.8 9 26 9C28.2 9 30 10.8 30 13V26M30 24V10C30 7.8 31.8 6 34 6C36.2 6 38 7.8 38 10V25M38 25V12C38 9.8 39.8 8 42 8C44.2 8 46 9.8 46 12V28M46 28V18C46 16.3 47.3 15 49 15C50.7 15 52 16.3 52 18V38C52 47.4 44.4 55 35 55H29C22.4 55 17 49.6 17 43V33L11.5 27.5C10.1 26.1 10.1 23.9 11.5 22.5C12.9 21.1 15.1 21.1 16.5 22.5L22 28Z" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2.5" stroke-linejoin="round"/>
+      <circle cx="28" cy="36" r="1.7" fill="#E2E8F0"/>
+      <circle cx="35" cy="34" r="1.7" fill="#FFFFFF"/>
+      <circle cx="42" cy="38" r="1.7" fill="#CBD5E1"/>
+      <circle cx="32" cy="43" r="1.7" fill="#FFFFFF"/>
+      <circle cx="40" cy="46" r="1.7" fill="#E2E8F0"/>
+      <circle cx="26" cy="44" r="1.5" fill="#CBD5E1"/>
+    </svg>
+  </div>
+
+  <!-- Flash Paparazzi Global -->
+  <div id="paparazzi-flash" aria-hidden="true"></div>
+
+  <!-- Cortina / Velo de transición entre páginas -->
+  <div id="level-transition-veil" aria-hidden="true"></div>
+
+  <!-- Overlay Central de Pixel Art para los Regalos/Easter Eggs -->
+  <div id="pixel-ee-stage" aria-hidden="true"></div>
+  <canvas id="pixel-fx-canvas" class="fixed inset-0 pointer-events-none z-[86]" aria-hidden="true"></canvas>
+
+  <!-- Overlay Modo Thriller Secreto -->
+  <div class="thriller-overlay" aria-hidden="true"></div>
+
+  <!-- Toast Flotante -->
+  <div id="toast-banner" class="fixed top-5 left-1/2 -translate-x-1/2 z-[90] px-5 py-3 rounded-full bg-zinc-900/95 border border-amber-400/60 text-amber-200 text-xs sm:text-sm font-semibold shadow-2xl opacity-0 pointer-events-none transition-all duration-300 text-center max-w-[90vw]"></div>
+
+  <!-- ========================================================================
+       FASE 1: LA ENTRADA AL ESTADIO (SPOTLIGHT + PASE VIP 3D)
+       ======================================================================== -->
+  <section id="stage-entrance" class="flex flex-col items-center justify-center p-4 sm:p-6 overflow-y-auto">
+    <div class="crowd-silhouette"></div>
+    <div id="spotlight-layer" class="spotlight-overlay"></div>
+
+    <div class="relative z-10 flex flex-col items-center max-w-md w-full">
+      <p class="font-mono-tech text-[11px] sm:text-xs uppercase tracking-[0.28em] text-amber-300/80 mb-4 text-center">
+        Mueve el reflector para inspeccionar tu pase
+      </p>
+
+      <div class="vip-scene w-full max-w-[340px] sm:max-w-[375px] mb-7">
+        <div id="vip-pass-card" class="vip-card rounded-2xl p-6 select-none">
+          <div class="vip-holo-foil"></div>
+          <div class="w-14 h-2.5 bg-zinc-950 border border-amber-500/40 rounded-full mx-auto mb-5 shadow-inner"></div>
+
+          <div class="flex items-center justify-between border-b border-amber-500/25 pb-3 mb-4">
+            <span class="font-mono-tech text-[10px] tracking-[0.25em] text-amber-300 font-bold">ALL ACCESS • VIP PASS</span>
+            <span class="px-2 py-0.5 text-[10px] font-bold rounded bg-amber-400/20 text-amber-300 border border-amber-400/40">KING OF POP TRIBUTE</span>
+          </div>
+
+          <div class="text-center my-4">
+            <p class="font-mono-tech text-[10px] tracking-[0.32em] text-slate-400 uppercase mb-1">DANGEROUS • HISTORY ERA</p>
+            <h1 id="vip-tour-title" class="font-royal text-2xl sm:text-3xl text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-200 leading-tight">
+              THE ANDRI WORLD TOUR
+            </h1>
+          </div>
+
+          <div class="bg-black/45 border border-amber-500/20 rounded-xl p-3.5 my-4 space-y-2">
+            <div class="flex justify-between items-center">
+              <span class="text-[10px] uppercase tracking-wider text-slate-400">INVITADA DE HONOR</span>
+              <span id="vip-honoree" class="font-bold text-sm text-amber-300 tracking-wider">ANDRI</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-[10px] uppercase tracking-wider text-slate-400">TOUR DATE</span>
+              <span id="vip-date" class="font-mono-tech text-xs text-slate-200">17 DE DICIEMBRE • VIP EDITION</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-[10px] uppercase tracking-wider text-slate-400">CIUDAD / ESTADIO</span>
+              <span id="vip-city" class="font-mono-tech text-xs text-slate-200">WORLDWIDE ARENA</span>
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <div class="vip-barcode rounded-sm"></div>
+            <p id="vip-serial" class="font-mono-tech text-[10px] text-center text-slate-400 mt-1.5 tracking-[0.22em]">MJ-VIP-1712-2026</p>
+          </div>
+        </div>
+      </div>
+
+      <button id="enter-stage-btn" class="btn-enter-stage font-tour text-2xl tracking-[0.14em] px-10 py-3.5 rounded-full flex items-center gap-3">
+        <span>ENTER STAGE</span>
+        <i data-lucide="sparkles" class="w-5 h-5"></i>
+      </button>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       CONCIERTO PAGINADO POR NIVELES
+       ======================================================================== -->
+  <main id="concert-main" class="hidden min-h-screen pb-36 relative flex flex-col">
+
+    <!-- Fondo Dinámico con Foto Real de MJ por Nivel -->
+    <div class="level-bg-layer" aria-hidden="true">
+      <img id="level-bg-photo" src="./images/mj/mj-1.jpg" alt="" class="level-bg-photo" />
+      <div id="level-bg-overlay" class="level-bg-overlay"></div>
+    </div>
+
+    <!-- Haz de luces de estadio -->
+    <div class="stage-beams" aria-hidden="true">
+      <div class="beam-cone beam-left"></div>
+      <div class="beam-cone beam-right"></div>
+    </div>
+
+    <!-- Barra Superior Compacta del Tour -->
+    <header class="relative z-20 px-4 pt-5 pb-4 border-b border-white/10 bg-black/45 backdrop-blur-md">
+      <div class="max-w-5xl mx-auto flex flex-col gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div id="hero-tilt-card" class="flex items-center gap-3">
+            <span id="header-tour-logo" class="cursor-pointer font-royal text-lg sm:text-2xl font-black text-white select-none">
+              THE <span class="text-amber-300">ANDRI</span> WORLD TOUR
+            </span>
+            <span id="header-tour-date" class="hidden md:inline cursor-pointer font-mono-tech text-[10px] tracking-[0.22em] text-amber-400/90 uppercase select-none" title="Tip secreto: 3 clics">
+              17 DE DICIEMBRE • VIP
+            </span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button id="vip-fast-skip-btn" title="Modo Prueba: Desbloquear todo e ir al final" class="opacity-20 hover:opacity-100 px-2 py-1 rounded-full bg-white/5 text-[10px] font-mono-tech text-slate-400 hover:text-amber-300 transition" aria-label="Saltar al final">
+              ⏭
+            </button>
+            <button id="fedora-tilt-btn" title="Smooth Criminal 45° Lean" class="px-2.5 sm:px-3 py-1 rounded-full bg-zinc-900/90 border border-amber-400/40 hover:border-amber-400 text-[10px] sm:text-[11px] font-mono-tech text-amber-300 flex items-center gap-1 transition">
+              <span>🎩</span>
+              <span class="hidden sm:inline">45° LEAN</span>
+            </button>
+            <span id="level-counter-badge" class="font-mono-tech text-[10px] sm:text-xs px-2.5 sm:px-3 py-1 rounded-full bg-white/10 border border-white/15 text-white">
+              NIVEL 01 / 12
+            </span>
+          </div>
+        </div>
+
+        <!-- Stepper de Niveles -->
+        <div id="level-stepper" class="flex items-center gap-1.5 overflow-x-auto pb-1"></div>
+      </div>
+    </header>
+
+    <!-- ======================================================================
+         VIEWPORT DE NIVEL ACTIVO
+         ====================================================================== -->
+    <div id="level-viewport" class="relative z-10 flex-1 flex items-center justify-center px-4 py-8">
+
+      <!-- VISTA A: NIVEL DE CANCIÓN (NIVELES 01–10) -->
+      <section id="song-level-view" class="w-full max-w-3xl">
+        <div id="song-stage-card" class="rounded-3xl p-4 sm:p-10 bg-black/55 backdrop-blur-md border border-white/20 shadow-[0_25px_80px_rgba(0,0,0,0.85)]">
+
+          <!-- Etiquetas de Acto y Mood -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+            <span id="stage-act-label" class="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-cyan-300">ACTO I</span>
+            <span id="stage-mood-tag" class="font-mono-tech text-[11px] px-3 py-1 rounded-full bg-white/10 border border-white/15 text-amber-200">
+              ⚡ STAGE AMBIENCE
+            </span>
+          </div>
+
+          <!-- Cabecera de la Canción + Carátula -->
+          <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6 mb-7">
+            <div class="relative shrink-0">
+              <img id="stage-artwork" src="./images/mj/mj-1.jpg" alt="Album Cover" class="w-36 h-36 sm:w-44 sm:h-44 rounded-2xl object-cover border-2 border-amber-400/50 shadow-2xl" />
+              <span id="stage-track-num" class="absolute -top-3 -left-3 w-10 h-10 rounded-full bg-amber-400 text-black font-tour text-2xl flex items-center justify-center shadow-lg">
+                01
+              </span>
+            </div>
+
+            <div class="text-center sm:text-left flex-1 min-w-0">
+              <span id="stage-era-label" class="font-mono-tech text-xs text-amber-300 tracking-widest">DANGEROUS (1991)</span>
+              <h2 id="stage-track-title" class="font-royal text-3xl sm:text-5xl text-white mt-1 leading-tight">Jam</h2>
+
+              <div class="mt-5 flex flex-wrap items-center justify-center sm:justify-start gap-3">
+                <button id="stage-play-btn" class="px-6 py-3 rounded-full bg-amber-400 hover:bg-amber-300 text-black font-bold text-sm flex items-center gap-2.5 shadow-xl transition hover:scale-105">
+                  <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+                  <span>Reproducir Canción</span>
+                </button>
+                <button id="stage-easter-egg-btn" title="Regalo del nivel" class="w-12 h-12 rounded-full bg-gradient-to-br from-rose-500 to-amber-500 hover:brightness-110 border border-amber-300/80 text-white flex items-center justify-center shadow-xl transition hover:scale-110">
+                  <i data-lucide="gift" class="w-5 h-5"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dedicatoria Romántica -->
+          <div class="rounded-2xl p-5 bg-white/5 border border-amber-400/25 mb-4">
+            <p class="font-mono-tech text-[10px] uppercase tracking-[0.25em] text-amber-300 mb-1.5">PARA TI, ANDRI</p>
+            <p id="stage-dedication" class="font-dedication italic text-xl sm:text-2xl text-amber-50 leading-relaxed"></p>
+          </div>
+
+          <!-- Referencia Histórica de MJ -->
+          <div class="rounded-2xl p-4 bg-black/50 border border-white/10 mb-7">
+            <p class="font-mono-tech text-[10px] uppercase tracking-[0.22em] text-slate-400 mb-1">★ MICHAEL JACKSON • HISTORIA EN EL ESCENARIO</p>
+            <p id="stage-mj-lore" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+          </div>
+
+          <!-- Navegación entre Niveles -->
+          <div class="flex items-center justify-between gap-3 pt-4 border-t border-white/10">
+            <button id="prev-level-btn" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/15 text-xs sm:text-sm font-semibold text-slate-200 flex items-center gap-2 transition disabled:opacity-30">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i>
+              <span>Anterior</span>
+            </button>
+
+            <button id="next-level-btn" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-300 hover:brightness-110 text-black font-bold text-xs sm:text-sm flex items-center gap-2 shadow-lg transition disabled:opacity-40 disabled:grayscale">
+              <span id="next-level-label">Siguiente Nivel</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISTA B: LÍNEA DE TIEMPO HORIZONTAL + GALERÍA POLAROID (NIVEL 11) -->
+      <section id="gallery-level-view" class="hidden w-full max-w-5xl space-y-8">
+        <!-- Línea de Tiempo Horizontal Conectada de los 10 Niveles -->
+        <div class="rounded-3xl p-5 sm:p-7 bg-black/75 backdrop-blur-xl border border-amber-400/35 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+            <div>
+              <span class="font-mono-tech text-[10px] uppercase tracking-[0.25em] text-amber-400">RECORRIDO COMPLETADO</span>
+              <h3 class="font-tour text-2xl sm:text-3xl text-white">LÍNEA DE TIEMPO DEL TOUR (10 PARADAS)</h3>
+            </div>
+            <button id="timeline-mashup-btn" class="px-4 py-2 rounded-full bg-gradient-to-r from-cyan-400 to-amber-400 text-black font-bold text-xs flex items-center gap-2 shadow-lg hover:scale-105 transition">
+              <span>🎬</span>
+              <span>Show Interactivo (Los 10 Juntos)</span>
+            </button>
+          </div>
+          <div class="h-timeline-scroll">
+            <div id="horizontal-timeline-track" class="h-timeline-track"></div>
+          </div>
+          <canvas id="timeline-mashup-canvas" class="w-full h-36 sm:h-44 rounded-2xl bg-black/65 border border-amber-400/25 mt-3 hidden"></canvas>
+        </div>
+
+        <div class="rounded-3xl p-6 sm:p-8 bg-[#12100e]/90 backdrop-blur-xl border border-stone-700/70 shadow-2xl">
+          <div class="border-b border-stone-700/70 pb-5 mb-7 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <span class="font-mono-tech text-[11px] uppercase tracking-[0.25em] text-rose-400">NIVEL 11 • 80s / 90s POLAROID WALL</span>
+              <h2 class="font-tour text-3xl sm:text-4xl text-white mt-1">PRESS &amp; BACKSTAGE GALLERY</h2>
+              <p class="font-dedication italic text-lg text-stone-300 mt-1">
+                Haz clic en cada Polaroid para disparar el flash paparazzi y leer lo que guardo detrás.
+              </p>
+            </div>
+          </div>
+
+          <div id="press-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 mb-8"></div>
+
+          <div class="flex items-center justify-between gap-3 pt-4 border-t border-stone-700/70">
+            <button id="gallery-prev-btn" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/15 text-xs sm:text-sm font-semibold text-slate-200 flex items-center gap-2 transition">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i>
+              <span>Volver al Nivel 10</span>
+            </button>
+            <button id="gallery-next-btn" class="btn-encore-glow px-6 py-3 rounded-full bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-400 text-black font-tour text-xl sm:text-2xl tracking-wider flex items-center gap-2 transition hover:scale-105">
+              <span>✨ IR AL GRAN ENCORE ✨</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISTA C: EL GRAN ENCORE (NIVEL 12: HISTORIA 30s + CARTA FINAL) -->
+      <section id="encore-level-view" class="hidden w-full max-w-3xl space-y-6">
+        <!-- Escena Romántica Pixel-Art (30 segundos) -->
+        <div id="encore-story-stage" class="rounded-3xl p-5 sm:p-7 bg-black/80 backdrop-blur-xl border-2 border-amber-400/50 shadow-[0_0_60px_rgba(212,175,55,0.22)]">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="font-mono-tech text-[10px] uppercase tracking-[0.25em] text-amber-400">ENCORE ESPECIAL • AMOR A PRIMERA VISTA</span>
+            <span id="encore-story-timer" class="font-mono-tech text-[11px] text-slate-300">00s / 30s</span>
+          </div>
+
+          <canvas id="encore-story-canvas" class="w-full h-56 sm:h-80 rounded-2xl bg-[#05050a] border border-white/10"></canvas>
+
+          <p id="encore-story-caption" class="font-dedication italic text-xl sm:text-2xl text-amber-100 text-center mt-4 min-h-[2.5rem]">
+            "Desde el primer segundo en que te vi, el estadio entero se quedó en silencio..."
+          </p>
+
+          <div class="w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden mt-3 mb-4">
+            <div id="encore-story-bar" class="h-full bg-gradient-to-r from-cyan-400 via-amber-400 to-rose-400 w-0 transition-all duration-150"></div>
+          </div>
+
+          <div class="flex items-center justify-between gap-3">
+            <button id="encore-story-replay-btn" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-slate-200 transition">
+              🔁 Repetir Historia
+            </button>
+            <button id="encore-skip-to-letter-btn" class="px-5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-black font-bold text-xs transition shadow-lg">
+              💌 Ver Carta Final →
+            </button>
+          </div>
+        </div>
+
+        <!-- Carta Final (se revela al terminar los 30s o al pulsar "Ver Carta Final") -->
+        <div id="encore-letter-container" class="hidden rounded-3xl p-7 sm:p-10 bg-gradient-to-b from-zinc-900/95 to-black/95 backdrop-blur-xl border-2 border-amber-400/60 shadow-[0_0_65px_rgba(212,175,55,0.25)]">
+          <div class="text-center border-b border-amber-400/20 pb-5 mb-6">
+            <span id="encore-badge" class="font-mono-tech text-[11px] uppercase tracking-[0.3em] text-amber-400">FINAL ENCORE • CARTA PARA MI NOVIA</span>
+            <h2 id="encore-title" class="font-dedication text-4xl sm:text-5xl text-white mt-2">Querida Andri,</h2>
+          </div>
+
+          <div id="encore-paragraphs" class="font-dedication text-slate-200 text-xl sm:text-2xl leading-relaxed space-y-5"></div>
+          <p id="encore-signature" class="font-dedication italic text-amber-300 text-2xl mt-7 text-right"></p>
+
+          <div class="mt-8 p-5 rounded-2xl bg-gradient-to-r from-amber-500/15 via-yellow-500/10 to-amber-500/15 border border-dashed border-amber-400 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+              <p id="coupon-title" class="font-tour text-2xl text-amber-300 tracking-wider"></p>
+              <p id="coupon-desc" class="text-sm text-slate-300 mt-0.5"></p>
+            </div>
+            <div class="px-4 py-2 rounded-lg bg-black/70 border border-amber-400/40 font-mono-tech text-xs text-amber-200 tracking-widest shrink-0" id="coupon-code"></div>
+          </div>
+
+          <div class="mt-8 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-white/10">
+            <button id="encore-prev-btn" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/15 text-xs sm:text-sm font-semibold text-slate-200 flex items-center gap-2 transition">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i>
+              <span>Volver a Galería</span>
+            </button>
+            <button id="encore-rewatch-story-btn" class="px-4 py-2.5 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/40 text-xs font-semibold text-amber-200 transition">
+              🎬 Ver Historia (30s)
+            </button>
+            <button id="download-vip-btn" class="px-6 py-3 rounded-xl bg-white hover:bg-amber-200 text-black font-bold text-sm flex items-center gap-2.5 transition shadow-xl">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              <span>Descargar Pase VIP (PNG)</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ======================================================================
+         EASTER EGG 2: PIXEL-ART MICHAEL JACKSON (MOONWALK + ¡IK, IK!)
+         ====================================================================== -->
+    <button id="moonwalk-walker" title="¡Haz clic para el Moonwalk + ¡Ik-Ik!" class="bg-transparent border-0 p-0 cursor-pointer hover:scale-110 transition drop-shadow-[0_0_10px_rgba(249,226,125,0.45)]">
+      <svg class="w-11 h-14 shrink-0" viewBox="0 0 16 24" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+        <rect x="5" y="1" width="6" height="1" fill="#18181b"/>
+        <rect x="4" y="2" width="8" height="2" fill="#09090b"/>
+        <rect x="4" y="3" width="8" height="1" fill="#e2e8f0"/>
+        <rect x="2" y="4" width="12" height="1" fill="#09090b"/>
+        <rect x="4" y="5" width="2" height="4" fill="#0f0f12"/>
+        <rect x="10" y="5" width="2" height="3" fill="#0f0f12"/>
+        <rect x="6" y="5" width="4" height="4" fill="#d99b78"/>
+        <rect x="6" y="6" width="2" height="1" fill="#09090b"/>
+        <rect x="9" y="6" width="2" height="1" fill="#09090b"/>
+        <rect x="5" y="9" width="6" height="6" fill="#111115"/>
+        <rect x="7" y="9" width="2" height="5" fill="#f8fafc"/>
+        <rect x="5" y="10" width="1" height="1" fill="#94a3b8"/>
+        <rect x="10" y="11" width="1" height="1" fill="#cbd5e1"/>
+        <rect x="6" y="13" width="1" height="1" fill="#94a3b8"/>
+        <rect x="3" y="10" width="2" height="4" fill="#111115"/>
+        <rect x="2" y="14" width="2" height="2" fill="#ffffff"/>
+        <rect x="11" y="10" width="2" height="4" fill="#111115"/>
+        <rect x="12" y="14" width="1" height="2" fill="#d99b78"/>
+        <rect x="5" y="15" width="3" height="5" fill="#09090b"/>
+        <rect x="8" y="15" width="3" height="5" fill="#09090b"/>
+        <rect x="5" y="20" width="2" height="2" fill="#ffffff"/>
+        <rect x="9" y="20" width="2" height="2" fill="#ffffff"/>
+        <rect x="4" y="22" width="3" height="2" fill="#000000"/>
+        <rect x="9" y="22" width="4" height="1" fill="#000000"/>
+        <rect x="11" y="23" width="2" height="1" fill="#000000"/>
+      </svg>
+    </button>
+
+    <!-- ======================================================================
+         REPRODUCTOR FLOTANTE ESTILO CONSOLA DE SONIDO
+         ====================================================================== -->
+    <div id="sound-console" class="fixed bottom-0 left-0 right-0 z-40 bg-zinc-950/95 backdrop-blur-xl border-t border-white/15 px-4 py-3 shadow-[0_-10px_40px_rgba(0,0,0,0.8)]">
+      <div class="max-w-5xl mx-auto flex items-center justify-between gap-3 sm:gap-5">
+        <div class="flex items-center gap-3 min-w-0 flex-1">
+          <div id="console-vinyl" class="vinyl-disc vinyl-era-dangerous">
+            <div class="vinyl-label"></div>
+          </div>
+          <img id="console-artwork" src="" alt="" class="hidden w-11 h-11 rounded-md object-cover border border-amber-400/40 shrink-0" />
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2">
+              <p id="console-track-title" class="font-bold text-sm sm:text-base text-white truncate">Nivel 01: Jam</p>
+              <span id="console-era-badge" class="hidden sm:inline-block font-mono-tech text-[10px] px-2 py-0.5 rounded bg-white/10 text-amber-300 shrink-0">DANGEROUS</span>
+            </div>
+            <p id="console-dedication" class="font-dedication italic text-sm sm:text-base text-amber-200/90 truncate">
+              Presiona Reproducir para escuchar este nivel
+            </p>
+            <div class="w-full h-1 bg-zinc-800 rounded-full mt-1.5 overflow-hidden">
+              <div id="console-progress" class="h-full bg-gradient-to-r from-amber-400 to-cyan-400 w-0 transition-all duration-150"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="console-time" class="font-mono-tech text-[11px] text-slate-400 hidden md:inline">0:00 / 0:30</span>
+          <button id="console-play-btn" class="w-11 h-11 rounded-full bg-amber-400 hover:bg-amber-300 text-black flex items-center justify-center transition shadow-lg">
+            <i data-lucide="play" class="w-5 h-5 fill-current"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1130 @@
+/* ==========================================================================
+   THE ANDRI WORLD TOUR — ESTILOS, AMBIENTACIÓN DE ESTADIO Y FILTROS POLAROID
+   ========================================================================== */
+
+:root {
+  --bg-obsidian: #050507;
+  --gold: #d4af37;
+  --gold-bright: #f9e27d;
+  --electric-blue: #00d2ff;
+  --thriller-red: #ff1e3c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-obsidian);
+  color: #f8fafc;
+  font-family: 'Montserrat', sans-serif;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background-color: var(--bg-obsidian);
+}
+
+/* Tipografías de Gira */
+.font-tour {
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 0.07em;
+}
+
+.font-royal {
+  font-family: 'Cinzel Decorative', serif;
+  letter-spacing: 0.05em;
+}
+
+.font-dedication {
+  font-family: 'Cormorant Garamond', 'Playfair Display', serif;
+}
+
+.font-mono-tech {
+  font-family: 'Space Mono', monospace;
+}
+
+/* ==========================================================================
+   AMBIENTACIÓN DE ESTADIO (HAZ DE LUCES Y PARTÍCULAS DORADAS)
+   ========================================================================== */
+.stage-beams {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 80% 45% at 50% 0%, rgba(212, 175, 55, 0.12), transparent 65%),
+    radial-gradient(circle at 15% 40%, rgba(0, 210, 255, 0.06), transparent 45%),
+    radial-gradient(circle at 85% 65%, rgba(212, 175, 55, 0.07), transparent 45%);
+}
+
+.beam-cone {
+  position: absolute;
+  top: -15%;
+  width: 38vw;
+  height: 120vh;
+  background: linear-gradient(180deg, rgba(249, 226, 125, 0.09) 0%, transparent 75%);
+  filter: blur(22px);
+  transform-origin: top center;
+}
+
+.beam-left {
+  left: 8%;
+  animation: beamSweepLeft 9s ease-in-out infinite alternate;
+}
+
+.beam-right {
+  right: 8%;
+  background: linear-gradient(180deg, rgba(0, 210, 255, 0.08) 0%, transparent 75%);
+  animation: beamSweepRight 11s ease-in-out infinite alternate;
+}
+
+@keyframes beamSweepLeft {
+  0% {
+    transform: rotate(-18deg);
+    opacity: 0.45;
+  }
+
+  100% {
+    transform: rotate(10deg);
+    opacity: 0.85;
+  }
+}
+
+@keyframes beamSweepRight {
+  0% {
+    transform: rotate(18deg);
+    opacity: 0.45;
+  }
+
+  100% {
+    transform: rotate(-10deg);
+    opacity: 0.85;
+  }
+}
+
+/* ==========================================================================
+   EASTER EGG 1: CURSOR GUANTE BLANCO CON LENTEJUELAS (DESKTOP)
+   ========================================================================== */
+@media (pointer: fine) {
+
+  body.custom-glove-active,
+  body.custom-glove-active * {
+    cursor: none !important;
+  }
+}
+
+#glove-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-6px, -4px);
+  transition: transform 0.06s ease-out;
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.8));
+  display: none;
+}
+
+@media (pointer: fine) {
+  #glove-cursor {
+    display: block;
+  }
+}
+
+.sparkle-particle {
+  position: fixed;
+  pointer-events: none;
+  border-radius: 9999px;
+  z-index: 9998;
+  animation: sparkleFade 0.65s ease-out forwards;
+}
+
+@keyframes sparkleFade {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% + 14px)) scale(0.1) rotate(90deg);
+  }
+}
+
+/* ==========================================================================
+   FASE 1: SPOTLIGHT Y PASE VIP 3D HOLOGRÁFICO
+   ========================================================================== */
+#stage-entrance {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background-color: #030305;
+  overflow: hidden;
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#stage-entrance.stage-unlocked {
+  opacity: 0;
+  transform: scale(1.06);
+  pointer-events: none;
+}
+
+.spotlight-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle 270px at var(--spot-x, 50%) var(--spot-y, 45%),
+      rgba(255, 245, 200, 0.17) 0%,
+      rgba(212, 175, 55, 0.07) 35%,
+      rgba(3, 3, 5, 0.96) 72%);
+  transition: background 0.05s linear;
+}
+
+.crowd-silhouette {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 210px;
+  opacity: 0.3;
+  pointer-events: none;
+  background-image: radial-gradient(circle at 12% 100%, #1e293b 24px, transparent 25px),
+    radial-gradient(circle at 22% 100%, #1e293b 32px, transparent 33px),
+    radial-gradient(circle at 35% 100%, #1e293b 28px, transparent 29px),
+    radial-gradient(circle at 48% 100%, #1e293b 36px, transparent 37px),
+    radial-gradient(circle at 61% 100%, #1e293b 29px, transparent 30px),
+    radial-gradient(circle at 75% 100%, #1e293b 34px, transparent 35px),
+    radial-gradient(circle at 88% 100%, #1e293b 27px, transparent 28px);
+}
+
+.vip-scene {
+  perspective: 1100px;
+}
+
+.vip-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.12s ease-out;
+  background: linear-gradient(145deg, #16161d 0%, #09090d 55%, #1d180e 100%);
+  border: 1.5px solid rgba(212, 175, 55, 0.7);
+  box-shadow:
+    0 25px 60px rgba(0, 0, 0, 0.85),
+    0 0 38px rgba(212, 175, 55, 0.2),
+    inset 0 0 24px rgba(212, 175, 55, 0.08);
+}
+
+.vip-holo-foil {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0.55;
+  mix-blend-mode: color-dodge;
+  background: linear-gradient(var(--holo-angle, 125deg),
+      transparent 20%,
+      rgba(249, 226, 125, 0.35) 38%,
+      rgba(56, 189, 248, 0.3) 50%,
+      rgba(244, 114, 182, 0.25) 62%,
+      transparent 80%);
+}
+
+.vip-barcode {
+  height: 36px;
+  background: repeating-linear-gradient(90deg,
+      #f8fafc 0px,
+      #f8fafc 2px,
+      transparent 2px,
+      transparent 4px,
+      #f8fafc 4px,
+      #f8fafc 7px,
+      transparent 7px,
+      transparent 9px,
+      #f8fafc 9px,
+      #f8fafc 10px,
+      transparent 10px,
+      transparent 13px);
+  opacity: 0.85;
+}
+
+.btn-enter-stage {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(90deg, #b8860b, #f9e27d, #d4af37);
+  color: #09090b;
+  box-shadow: 0 0 28px rgba(249, 226, 125, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-enter-stage:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 0 42px rgba(249, 226, 125, 0.75);
+}
+
+.btn-enter-stage::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -75%;
+  width: 50%;
+  height: 200%;
+  background: rgba(255, 255, 255, 0.45);
+  transform: skewX(-25deg);
+  animation: sheenSweep 3s infinite;
+}
+
+@keyframes sheenSweep {
+
+  0%,
+  65% {
+    left: -75%;
+  }
+
+  100% {
+    left: 135%;
+  }
+}
+
+/* ==========================================================================
+   TRANSICIONES DE PÁGINA ENTRE NIVELES Y FONDO REAL DE MJ
+   ========================================================================== */
+.level-bg-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.level-bg-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  filter: saturate(1.08) contrast(1.06) brightness(0.95);
+  opacity: 0.78;
+  transition: opacity 0.8s ease, transform 1.2s ease;
+}
+
+.level-bg-overlay {
+  position: absolute;
+  inset: 0;
+  transition: background 0.8s ease;
+}
+
+/* Cortina / Destello de transición al pasar de página */
+#level-transition-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at center, rgba(249, 226, 125, 0.35), rgba(5, 5, 7, 0.96) 70%);
+}
+
+#level-transition-veil.veil-sweep {
+  animation: veilSweep 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes veilSweep {
+  0% {
+    opacity: 0;
+  }
+
+  35% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+.page-anim-next {
+  animation: pageSlideNext 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.page-anim-prev {
+  animation: pageSlidePrev 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes pageSlideNext {
+  0% {
+    opacity: 0;
+    transform: translateX(48px) scale(0.97);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes pageSlidePrev {
+  0% {
+    opacity: 0;
+    transform: translateX(-48px) scale(0.97);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+/* ==========================================================================
+   CAMINO DEL TOUR (PROGRESO PARADA POR PARADA)
+   ========================================================================== */
+.tour-path-container {
+  position: relative;
+  padding-left: 1.75rem;
+}
+
+.tour-path-container::before {
+  content: '';
+  position: absolute;
+  left: 0.65rem;
+  top: 1.5rem;
+  bottom: 1.5rem;
+  width: 2px;
+  background: linear-gradient(180deg, rgba(0, 210, 255, 0.5), rgba(212, 175, 55, 0.55));
+}
+
+.tour-stop-node {
+  position: absolute;
+  left: -1.75rem;
+  top: 1.35rem;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  font-weight: 800;
+  z-index: 2;
+  transition: all 0.3s ease;
+}
+
+.track-locked {
+  opacity: 0.46;
+  filter: grayscale(0.75);
+}
+
+/* ==========================================================================
+   MODO THRILLER SECRETO & SMOOTH CRIMINAL 45°
+   ========================================================================== */
+body.thriller-mode {
+  background-color: #0d0206 !important;
+}
+
+body.thriller-mode .thriller-overlay {
+  opacity: 1;
+}
+
+.thriller-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 35;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 30, 60, 0.25), transparent 55%),
+    radial-gradient(circle at 80% 75%, rgba(16, 185, 129, 0.24), transparent 55%);
+}
+
+#hero-tilt-card {
+  transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform-origin: bottom center;
+}
+
+#hero-tilt-card.smooth-lean {
+  transform: rotate(45deg) translateY(-10px);
+}
+
+/* ==========================================================================
+   FASE 2: VINILO GIRATORIO
+   ========================================================================== */
+.vinyl-disc {
+  width: 48px;
+  height: 48px;
+  border-radius: 9999px;
+  background: repeating-radial-gradient(circle at center,
+      #111 0px,
+      #111 2px,
+      #222 3px,
+      #111 4px);
+  border: 2px solid #334155;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: box-shadow 0.3s ease;
+}
+
+.vinyl-disc.spinning {
+  animation: spinVinyl 2.8s linear infinite;
+}
+
+.vinyl-label {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  border: 2px solid #09090b;
+}
+
+.vinyl-era-thriller .vinyl-label {
+  background: #ef4444;
+}
+
+.vinyl-era-thriller {
+  box-shadow: 0 0 18px rgba(239, 68, 68, 0.55);
+}
+
+.vinyl-era-bad .vinyl-label {
+  background: #00d2ff;
+}
+
+.vinyl-era-bad {
+  box-shadow: 0 0 18px rgba(0, 210, 255, 0.55);
+}
+
+.vinyl-era-dangerous .vinyl-label {
+  background: #f59e0b;
+}
+
+.vinyl-era-dangerous {
+  box-shadow: 0 0 18px rgba(245, 158, 11, 0.55);
+}
+
+.vinyl-era-jackson5 .vinyl-label {
+  background: #fb923c;
+}
+
+.vinyl-era-jackson5 {
+  box-shadow: 0 0 18px rgba(251, 146, 60, 0.55);
+}
+
+@keyframes spinVinyl {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================================================
+   FASE 3: GALERÍA DE PRENSA / POLAROID CON FILTROS VINTAGE
+   ========================================================================== */
+.press-card-scene {
+  perspective: 1000px;
+}
+
+.press-card-inner {
+  position: relative;
+  width: 100%;
+  height: 390px;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.press-card-scene.is-flipped .press-card-inner {
+  transform: rotateY(180deg);
+}
+
+.press-card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 0.35rem;
+}
+
+.press-card-back {
+  transform: rotateY(180deg);
+}
+
+/* Filtro Polaroid Kodak Portra 35mm (colores vivos y luminosos) */
+.polaroid-frame {
+  position: relative;
+  overflow: hidden;
+  background-color: #1c1917;
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.25);
+}
+
+.polaroid-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(1.05) contrast(1.06) saturate(1.14);
+  transition: filter 0.35s ease, transform 0.45s ease;
+}
+
+.press-card-scene:hover .polaroid-photo {
+  filter: brightness(1.08) contrast(1.08) saturate(1.2);
+  transform: scale(1.03);
+}
+
+.polaroid-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at center, transparent 68%, rgba(0, 0, 0, 0.22) 100%);
+}
+
+/* Animaciones para Easter Eggs por nivel */
+.ee-toaster {
+  animation: eeToasterJump 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes eeToasterJump {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+
+  25% {
+    transform: translateY(45px) scale(0.94);
+  }
+
+  55% {
+    transform: translateY(-35px) scale(1.03);
+  }
+
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+.ee-tiles {
+  box-shadow: 0 0 40px #38bdf8, inset 0 0 35px rgba(56, 189, 248, 0.35) !important;
+  border-color: #38bdf8 !important;
+}
+
+.ee-heartbeat {
+  animation: eeHeartbeat 0.8s ease-in-out 2;
+}
+
+@keyframes eeHeartbeat {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  30% {
+    transform: scale(1.03);
+  }
+
+  60% {
+    transform: scale(0.99);
+  }
+}
+
+.ee-mirror {
+  transform: scaleX(-1);
+  transition: transform 0.6s ease;
+}
+
+.ee-robot {
+  animation: eeRobotFreeze 1.2s steps(4, end);
+}
+
+@keyframes eeRobotFreeze {
+  0% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(10px) rotate(1.5deg);
+  }
+
+  50% {
+    transform: translateX(-8px) rotate(-1.5deg);
+  }
+
+  75% {
+    transform: translateX(6px);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}
+
+/* ==========================================================================
+   LÍNEA DE TIEMPO HORIZONTAL CONECTADA (FINAL DE LOS 10 NIVELES)
+   ========================================================================== */
+.h-timeline-scroll {
+  overflow-x: auto;
+  padding: 1rem 0.5rem 1.25rem;
+}
+
+.h-timeline-track {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  min-width: 820px;
+  gap: 0.75rem;
+}
+
+.h-timeline-line {
+  position: absolute;
+  top: 1.5rem;
+  left: 2rem;
+  right: 2rem;
+  height: 3px;
+  background: linear-gradient(90deg, #00d2ff, #f9e27d, #c084fc);
+  box-shadow: 0 0 12px rgba(249, 226, 125, 0.55);
+  z-index: 0;
+}
+
+.h-timeline-node {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 74px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.h-timeline-node:hover {
+  transform: translateY(-4px);
+}
+
+/* ==========================================================================
+   OVERLAY CENTRAL DE PIXEL ART PARA EASTER EGGS
+   ========================================================================== */
+#pixel-ee-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 85;
+  display: block;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+#pixel-ee-stage.active {
+  opacity: 1;
+}
+
+  #paparazzi-flash {
+    position: fixed;
+    inset: 0;
+    background: #ffffff;
+    z-index: 100;
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  #paparazzi-flash.flash-active {
+    animation: cameraFlash 0.42s ease-out forwards;
+  }
+
+  @keyframes cameraFlash {
+    0% {
+      opacity: 0.92;
+    }
+
+    100% {
+      opacity: 0;
+    }
+  }
+
+  /* ==========================================================================
+   EASTER EGG 2: MOONWALK PIXEL-ART
+   ========================================================================== */
+  #moonwalk-walker {
+    position: fixed;
+    bottom: 84px;
+    left: 16px;
+    z-index: 45;
+    transition: transform 0.2s ease;
+  }
+
+  #moonwalk-walker.is-moonwalking {
+    animation: moonwalkGlide 3.4s linear forwards;
+  }
+
+  #moonwalk-walker.is-moonwalking svg {
+    animation: moonwalkStep 0.28s steps(2, end) infinite;
+  }
+
+  @keyframes moonwalkStep {
+    0% {
+      transform: translateY(0px) skewX(-3deg);
+    }
+
+    50% {
+      transform: translateY(-2px) skewX(3deg);
+    }
+
+    100% {
+      transform: translateY(0px) skewX(-3deg);
+    }
+  }
+
+  @keyframes moonwalkGlide {
+    0% {
+      transform: translateX(0) scaleX(1);
+    }
+
+    45% {
+      transform: translateX(calc(100vw - 125px)) scaleX(1);
+    }
+
+    50% {
+      transform: translateX(calc(100vw - 125px)) scaleX(-1);
+    }
+
+    95% {
+      transform: translateX(0) scaleX(-1);
+    }
+
+    100% {
+      transform: translateX(0) scaleX(1);
+    }
+  }
+
+  /* ==========================================================================
+   ENCORE PULSE
+   ========================================================================== */
+  @keyframes encorePulse {
+
+    0%,
+    100% {
+      box-shadow: 0 0 20px rgba(249, 226, 125, 0.45), 0 0 40px rgba(212, 175, 55, 0.2);
+    }
+
+    50% {
+      box-shadow: 0 0 36px rgba(249, 226, 125, 0.85), 0 0 65px rgba(212, 175, 55, 0.45);
+    }
+  }
+
+  .btn-encore-glow {
+    animation: encorePulse 2s ease-in-out infinite;
+  }
+
+
+/* ==========================================================================
+   ESCENAS PIXEL-ART ANIMADAS (SIN RECUADRO, FONDO TRANSPARENTE SCREEN)
+   ========================================================================== */
+.pixel-sprite-cutout {
+  filter: drop-shadow(0 0 22px rgba(249, 226, 125, 0.45)) drop-shadow(0 12px 18px rgba(0, 0, 0, 0.75));
+}
+
+.pixel-ee-float {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  animation: pixelSceneFade 3.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes pixelSceneFade {
+  0% { opacity: 0; transform: scale(0.85); }
+  10% { opacity: 1; transform: scale(1); }
+  85% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.92); }
+}
+
+.anim-toaster-launch {
+  animation: toasterLaunch 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes toasterLaunch {
+  0% { transform: translateY(220px) scale(0.7); opacity: 0; }
+  45% { transform: translateY(-35px) scale(1.08); opacity: 1; }
+  70% { transform: translateY(8px) scale(0.98); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+.anim-coin-arc {
+  animation: coinArcToJukebox 0.95s cubic-bezier(0.35, 0, 0.25, 1) forwards;
+}
+@keyframes coinArcToJukebox {
+  0% { transform: translate(-150px, 60px) scale(1.2) rotateY(0deg); opacity: 1; }
+  45% { transform: translate(-65px, -110px) scale(1.35) rotateY(360deg); opacity: 1; }
+  88% { transform: translate(0px, 12px) scale(0.75) rotateY(720deg); opacity: 1; }
+  100% { transform: translate(0px, 24px) scale(0); opacity: 0; }
+}
+
+.anim-jukebox-lit {
+  animation: jukeboxLightUp 2.2s ease-out forwards;
+}
+@keyframes jukeboxLightUp {
+  0%, 38% { filter: brightness(0.75) contrast(1.05); transform: scale(1); }
+  45% { filter: brightness(1.45) drop-shadow(0 0 38px #22d3ee) drop-shadow(0 0 22px #facc15); transform: scale(1.06); }
+  65% { filter: brightness(1.3) drop-shadow(0 0 30px #f472b6); transform: scale(1.02); }
+  100% { filter: brightness(1.15) drop-shadow(0 0 20px #facc15); transform: scale(1); }
+}
+
+.tile-glow-1 { animation: tileBlink 0.7s infinite alternate; }
+.tile-glow-2 { animation: tileBlink 0.7s 0.22s infinite alternate; }
+.tile-glow-3 { animation: tileBlink 0.7s 0.44s infinite alternate; }
+@keyframes tileBlink {
+  0% { background: rgba(56, 189, 248, 0.15); box-shadow: none; }
+  100% { background: rgba(249, 226, 125, 0.85); box-shadow: 0 0 18px #f9e27d; }
+}
+
+.anim-float-up {
+  animation: floatUpSlow 2.5s ease-out forwards;
+}
+@keyframes floatUpSlow {
+  0% { transform: translateY(25px) scale(0.8); opacity: 0; }
+  25% { opacity: 1; }
+  100% { transform: translateY(-70px) scale(1.15); opacity: 0; }
+}
+
+.pixel-ee-caption {
+  background: rgba(5, 5, 10, 0.9);
+  border: 1px solid rgba(249, 226, 125, 0.6);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.85);
+}
+
+
+/* ==========================================================================
+   CUARTA PARED: ESCENAS PIXEL-ART POR TODA LA PANTALLA (100vw x 100vh)
+   ========================================================================== */
+#pixel-ee-stage {
+  overflow: hidden;
+}
+
+/* 01 Jam: MJ salta desde el borde inferior, rebota cruzando la pantalla */
+.fw-toaster-trap {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 240px;
+  height: 18px;
+  background: linear-gradient(90deg, transparent, #facc15, #f97316, #facc15, transparent);
+  box-shadow: 0 -10px 35px #f97316;
+  animation: trapFlash 1.4s ease-out forwards;
+}
+@keyframes trapFlash {
+  0% { opacity: 0; transform: translateX(-50%) scaleX(0.2); }
+  25% { opacity: 1; transform: translateX(-50%) scaleX(1.2); }
+  100% { opacity: 0; transform: translateX(-50%) scaleX(0.6); }
+}
+
+.fw-mj-bounce-screen {
+  position: fixed;
+  bottom: -40px;
+  left: 50%;
+  animation: mjBounceAcross 3.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes mjBounceAcross {
+  0% { transform: translate(-50%, 260px) scale(0.8); opacity: 0; }
+  18% { transform: translate(-50%, -42vh) scale(1.15); opacity: 1; }
+  36% { transform: translate(-30vw, -12vh) scale(1); }
+  54% { transform: translate(22vw, -48vh) scale(1.08); }
+  74% { transform: translate(35vw, -15vh) scale(0.95); }
+  90% { transform: translate(-10vw, -30vh) scale(1); opacity: 1; }
+  100% { transform: translate(-10vw, -60vh) scale(0.7); opacity: 0; }
+}
+
+.fw-screen-shake {
+  animation: screenShake 0.45s ease-in-out 2;
+}
+@keyframes screenShake {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-8px, 6px); }
+  40% { transform: translate(8px, -6px); }
+  60% { transform: translate(-6px, -4px); }
+  80% { transform: translate(6px, 5px); }
+}
+
+/* 02 Billie Jean: Pista de baldosas por todo el ancho inferior + guante caminando */
+.fw-floor-strip {
+  position: fixed;
+  bottom: 72px;
+  left: 0;
+  right: 0;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 6px;
+  padding: 0 12px;
+}
+.fw-floor-tile {
+  height: 22px;
+  border-radius: 4px;
+  border: 1px solid rgba(56, 189, 248, 0.55);
+  background: rgba(56, 189, 248, 0.12);
+}
+.fw-glove-walk {
+  position: fixed;
+  bottom: 92px;
+  left: -160px;
+  animation: gloveWalkAcross 3.4s linear forwards;
+}
+@keyframes gloveWalkAcross {
+  0% { transform: translateX(0) rotate(-8deg); opacity: 0; }
+  10% { opacity: 1; }
+  50% { transform: translateX(calc(50vw)) rotate(6deg); }
+  90% { opacity: 1; }
+  100% { transform: translateX(calc(100vw + 180px)) rotate(-8deg); opacity: 0; }
+}
+
+/* 03 Beat It: Rayos cruzando la pantalla */
+.fw-lightning-bolt {
+  position: fixed;
+  font-size: 4rem;
+  filter: drop-shadow(0 0 20px #facc15);
+  animation: boltFlash 0.5s ease-in-out infinite alternate;
+}
+@keyframes boltFlash {
+  0% { opacity: 0.25; transform: scale(0.9) rotate(-8deg); }
+  100% { opacity: 1; transform: scale(1.25) rotate(8deg); }
+}
+
+/* 04 Smooth Criminal: Rocola a la derecha + Moneda volando desde el botón */
+.fw-jukebox-corner {
+  position: fixed;
+  right: 6vw;
+  bottom: 96px;
+}
+.fw-flying-coin {
+  position: fixed;
+  z-index: 88;
+  width: 42px;
+  height: 42px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 30% 30%, #fef08a, #f59e0b 65%, #b45309);
+  border: 3px solid #fef9c3;
+  box-shadow: 0 0 24px #facc15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  color: #451a03;
+  transition: transform 0.95s cubic-bezier(0.28, -0.45, 0.45, 1.15), opacity 0.2s ease;
+}
+
+/* 05 Thriller: Zombies pixel-art bailando + ojos en esquinas */
+.fw-zombie-parade {
+  position: fixed;
+  bottom: 72px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  pointer-events: none;
+}
+.fw-zombie-sprite {
+  animation: zombieRiseDance 3.5s ease-in-out forwards;
+}
+@keyframes zombieRiseDance {
+  0% { transform: translateY(140px) skewX(0deg); opacity: 0; }
+  20% { transform: translateY(0px) skewX(-6deg); opacity: 1; }
+  35% { transform: translateY(-10px) skewX(6deg); }
+  50% { transform: translateY(0px) skewX(-6deg); }
+  65% { transform: translateY(-10px) skewX(6deg); }
+  85% { transform: translateY(0px) skewX(0deg); opacity: 1; }
+  100% { transform: translateY(120px); opacity: 0; }
+}
+.fw-spooky-eyes {
+  position: fixed;
+  font-size: 1.5rem;
+  animation: eyesBlink 0.9s steps(2, end) infinite;
+}
+@keyframes eyesBlink {
+  0% { opacity: 1; }
+  50% { opacity: 0.25; }
+  100% { opacity: 1; }
+}
+
+/* 06 I'll Be There: Luciérnagas por toda la pantalla */
+.fw-firefly {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: #fde047;
+  box-shadow: 0 0 14px #fb923c, 0 0 26px #fde047;
+  animation: fireflyDrift 3.2s ease-out forwards;
+}
+@keyframes fireflyDrift {
+  0% { transform: translateY(40px) scale(0.4); opacity: 0; }
+  25% { opacity: 1; }
+  100% { transform: translateY(-140px) scale(1.2); opacity: 0; }
+}
+
+/* 07 Remember the Time: Ráfaga horizontal de píxeles dorados */
+.fw-sand-particle {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  background: #facc15;
+  box-shadow: 0 0 8px #f59e0b;
+  animation: sandSweepAcross 2.2s linear forwards;
+}
+@keyframes sandSweepAcross {
+  0% { transform: translateX(-10vw) translateY(0); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateX(110vw) translateY(-35px); opacity: 0; }
+}
+
+/* 09 Man in the Mirror: Borde dorado espejo en toda la pantalla */
+.fw-mirror-frame {
+  position: fixed;
+  inset: 12px;
+  border: 6px solid #d4af37;
+  border-radius: 24px;
+  box-shadow: inset 0 0 60px rgba(249, 226, 125, 0.35), 0 0 40px rgba(249, 226, 125, 0.4);
+  pointer-events: none;
+}
+
+/* 10 Human Nature: Glitch cibernético púrpura en toda la página */
+.fw-cyber-glitch {
+  animation: cyberGlitchScreen 0.35s steps(3, end) 5;
+}
+@keyframes cyberGlitchScreen {
+  0% { filter: hue-rotate(0deg) contrast(1); transform: translate(0, 0); }
+  33% { filter: hue-rotate(240deg) contrast(1.25); transform: translate(-4px, 2px); }
+  66% { filter: hue-rotate(280deg) contrast(1.15); transform: translate(4px, -2px); }
+  100% { filter: hue-rotate(0deg) contrast(1); transform: translate(0, 0); }
+}
+
+
+/* ==========================================================================
+   RESPONSIVE MÓVIL (< 640px)
+   ========================================================================== */
+#level-stepper {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+#level-stepper::-webkit-scrollbar {
+  display: none;
+}
+
+.h-timeline-scroll {
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 639px) {
+  #moonwalk-walker {
+    bottom: 76px;
+    left: 8px;
+    transform: scale(0.8);
+    transform-origin: bottom left;
+  }
+
+  .press-card-inner {
+    height: 330px;
+  }
+}
