@@ -1,0 +1,10 @@
+{
+  "name": "the-andri-world-tour",
+  "version": "1.0.0",
+  "description": "The Andri World Tour - Regalo Web Temático de Michael Jackson",
+  "main": "server.js",
+  "scripts": {
+    "build": "echo \"Static site ready\"",
+    "start": "node server.js"
+  }
+}
