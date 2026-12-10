@@ -675,6 +675,237 @@
     document.getElementById("coupon-desc").textContent = CFG.encore.coupon.description;
     document.getElementById("coupon-code").textContent = CFG.encore.coupon.code;
     document.getElementById("download-vip-btn").addEventListener("click", downloadVipPassPng);
+    document.getElementById("download-collage-btn")?.addEventListener("click", downloadCollageTicketPng);
+    initBackstageVoice();
+  }
+
+  function initBackstageVoice() {
+    const btn = document.getElementById("play-backstage-voice-btn");
+    const bar = document.getElementById("voice-progress-bar");
+    const label = document.getElementById("voice-time-label");
+    if (!btn) return;
+
+    const voiceAudio = new Audio(CFG.soundEffects.backstageVoice || "./audio/Dedicatoria.aac");
+    let wasMainPlaying = false;
+    let voicePlaying = false;
+
+    const fmt = (s) => `0:${String(Math.floor(s || 0)).padStart(2, "0")}`;
+
+    btn.addEventListener("click", async () => {
+      if (voicePlaying) {
+        voiceAudio.pause();
+        voicePlaying = false;
+        btn.innerHTML = `<i data-lucide="mic" class="w-5 h-5"></i>`;
+        if (window.lucide) window.lucide.createIcons();
+        if (wasMainPlaying) { state.audio.play().catch(() => {}); state.isPlaying = true; updatePlayButtonsUI(); }
+        return;
+      }
+
+      wasMainPlaying = state.isPlaying;
+      if (state.isPlaying) {
+        state.audio.pause();
+        state.isPlaying = false;
+        updatePlayButtonsUI();
+      }
+
+      try {
+        await voiceAudio.play();
+        voicePlaying = true;
+        btn.innerHTML = `<i data-lucide="pause" class="w-5 h-5 fill-current"></i>`;
+        if (window.lucide) window.lucide.createIcons();
+      } catch {
+        showToast("No se pudo reproducir el mensaje de voz.");
+      }
+    });
+
+    voiceAudio.addEventListener("timeupdate", () => {
+      const dur = voiceAudio.duration || 15;
+      const cur = voiceAudio.currentTime || 0;
+      if (bar) bar.style.width = `${Math.min(100, (cur / dur) * 100)}%`;
+      if (label) label.textContent = `${fmt(cur)} / ${fmt(dur)}`;
+    });
+
+    voiceAudio.addEventListener("ended", () => {
+      voicePlaying = false;
+      btn.innerHTML = `<i data-lucide="mic" class="w-5 h-5"></i>`;
+      if (window.lucide) window.lucide.createIcons();
+      if (wasMainPlaying) {
+        state.audio.play().catch(() => {});
+        state.isPlaying = true;
+        updatePlayButtonsUI();
+      }
+    });
+  }
+
+  function loadHtmlImage(src) {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = () => resolve(null);
+      img.src = src;
+    });
+  }
+
+  function drawImageCover(ctx, img, x, y, w, h) {
+    const ir = img.width / img.height;
+    const tr = w / h;
+    let sx = 0, sy = 0, sw = img.width, sh = img.height;
+    if (ir > tr) {
+      sw = img.height * tr;
+      sx = (img.width - sw) / 2;
+    } else {
+      sh = img.width / tr;
+      sy = (img.height - sh) / 2;
+    }
+    ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+  }
+
+  async function downloadCollageTicketPng() {
+    showToast("🎟️ Generando tu Collage + Golden Ticket...", 2500);
+    const W = 1080, H = 1350;
+    const canvas = document.createElement("canvas");
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext("2d");
+
+    // 1. Fondo escenario oscuro con reflectores MJ (dorado y cian)
+    const bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, "#090910");
+    bg.addColorStop(0.5, "#110d07");
+    bg.addColorStop(1, "#050507");
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    const beam1 = ctx.createRadialGradient(200, 0, 20, 200, 350, 560);
+    beam1.addColorStop(0, "rgba(250, 204, 21, 0.22)");
+    beam1.addColorStop(1, "transparent");
+    ctx.fillStyle = beam1;
+    ctx.fillRect(0, 0, W, H);
+
+    const beam2 = ctx.createRadialGradient(880, 0, 20, 880, 350, 560);
+    beam2.addColorStop(0, "rgba(56, 189, 248, 0.16)");
+    beam2.addColorStop(1, "transparent");
+    ctx.fillStyle = beam2;
+    ctx.fillRect(0, 0, W, H);
+
+    // Lentejuelas doradas decorativas
+    for (let i = 0; i < 65; i++) {
+      ctx.fillStyle = i % 3 === 0 ? "rgba(250,204,21,0.55)" : "rgba(255,255,255,0.4)";
+      ctx.beginPath();
+      ctx.arc((i * 173) % W, (i * 197) % H, (i % 3) + 1.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // 2. Marco dorado exterior + Encabezado de Gira
+    ctx.strokeStyle = "#d4af37";
+    ctx.lineWidth = 4;
+    ctx.strokeRect(26, 26, W - 52, H - 52);
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#facc15";
+    ctx.font = "bold 22px monospace";
+    ctx.fillText("KING OF POP TRIBUTE • 18 DE DICIEMBRE", W / 2, 78);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 54px Georgia, serif";
+    ctx.fillText("THE ANDRI WORLD TOUR", W / 2, 136);
+
+    // 3. Cargar y dibujar las 6 fotos en marcos Polaroid inclinados
+    const imgs = await Promise.all(CFG.gallery.map((g) => loadHtmlImage(encodeURI(g.image))));
+    const slots = [
+      { x: 95,  y: 180, rot: -0.05 },
+      { x: 405, y: 175, rot: 0.02 },
+      { x: 715, y: 185, rot: 0.05 },
+      { x: 95,  y: 555, rot: 0.04 },
+      { x: 405, y: 550, rot: -0.02 },
+      { x: 715, y: 560, rot: -0.04 },
+    ];
+
+    slots.forEach((slot, idx) => {
+      const img = imgs[idx];
+      const item = CFG.gallery[idx];
+      ctx.save();
+      ctx.translate(slot.x + 135, slot.y + 165);
+      ctx.rotate(slot.rot);
+
+      ctx.shadowColor = "rgba(0,0,0,0.65)";
+      ctx.shadowBlur = 24;
+      ctx.fillStyle = "#f7f4ec";
+      ctx.fillRect(-135, -165, 270, 330);
+      ctx.shadowBlur = 0;
+
+      ctx.fillStyle = "#be123c";
+      ctx.font = "bold 16px sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText(item.magazine, -120, -140);
+
+      if (img) {
+        ctx.save();
+        ctx.filter = "brightness(1.05) contrast(1.06) saturate(1.12)";
+        drawImageCover(ctx, img, -120, -130, 240, 235);
+        ctx.restore();
+      }
+
+      ctx.fillStyle = "#18181b";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(item.headline.slice(0, 28), 0, 134);
+      ctx.restore();
+    });
+
+    // 4. Golden Ticket MJ en la parte inferior
+    const tx = 80, ty = 955, tw = W - 160, th = 315;
+    const tg = ctx.createLinearGradient(tx, ty, tx + tw, ty + th);
+    tg.addColorStop(0, "#78350f");
+    tg.addColorStop(0.5, "#d4af37");
+    tg.addColorStop(1, "#713f12");
+    ctx.fillStyle = tg;
+    ctx.beginPath();
+    ctx.roundRect(tx, ty, tw, th, 22);
+    ctx.fill();
+
+    ctx.fillStyle = "#09090d";
+    ctx.beginPath();
+    ctx.roundRect(tx + 12, ty + 12, tw - 24, th - 24, 16);
+    ctx.fill();
+
+    ctx.setLineDash([10, 8]);
+    ctx.strokeStyle = "#facc15";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(tx + 24, ty + 24, tw - 48, th - 48);
+    ctx.setLineDash([]);
+
+    // Sombrero Fedora MJ dorado en el ticket
+    ctx.fillStyle = "#18181b";
+    ctx.strokeStyle = "#facc15";
+    ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.ellipse(W / 2, ty + 76, 48, 10, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillRect(W / 2 - 28, ty + 46, 56, 26);
+    ctx.fillStyle = "#facc15";
+    ctx.fillRect(W / 2 - 28, ty + 64, 56, 5);
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#facc15";
+    ctx.font = "bold 36px Georgia, serif";
+    ctx.fillText(CFG.encore.coupon.title, W / 2, ty + 135);
+
+    ctx.fillStyle = "#f8fafc";
+    ctx.font = "italic 22px Georgia, serif";
+    ctx.fillText(CFG.encore.coupon.description, W / 2, ty + 178);
+
+    ctx.fillStyle = "#fef08a";
+    ctx.font = "bold 24px monospace";
+    ctx.fillText(`INVITADA: ${CFG.honoreeName}  •  CÓDIGO: ${CFG.encore.coupon.code}`, W / 2, ty + 232);
+
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = "16px monospace";
+    ctx.fillText("ALL ACCESS • VIP BIRTHDAY SOUVENIR • 2026", W / 2, ty + 272);
+
+    const link = document.createElement("a");
+    link.download = `RECUERDO-ANDRI-VIP-2026.png`;
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+    showToast("✨ ¡Collage + Golden Ticket descargado!");
   }
 
   async function downloadVipPassPng() {

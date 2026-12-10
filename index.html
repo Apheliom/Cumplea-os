@@ -381,7 +381,24 @@
           <div id="encore-paragraphs" class="font-dedication text-slate-200 text-xl sm:text-2xl leading-relaxed space-y-5"></div>
           <p id="encore-signature" class="font-dedication italic text-amber-300 text-2xl mt-7 text-right"></p>
 
-          <div class="mt-8 p-5 rounded-2xl bg-gradient-to-r from-amber-500/15 via-yellow-500/10 to-amber-500/15 border border-dashed border-amber-400 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <!-- Mensaje de Voz Secreto de Backstage (15s) -->
+          <div id="backstage-voice-box" class="mt-7 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-rose-950/55 via-zinc-900/90 to-amber-950/55 border border-amber-400/40 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3 w-full sm:w-auto">
+              <button id="play-backstage-voice-btn" class="w-12 h-12 rounded-full bg-gradient-to-br from-rose-500 to-amber-400 text-black font-bold flex items-center justify-center shadow-lg hover:scale-105 transition shrink-0">
+                <i id="voice-play-icon" data-lucide="mic" class="w-5 h-5"></i>
+              </button>
+              <div class="min-w-0 flex-1">
+                <p class="font-mono-tech text-[10px] uppercase tracking-[0.22em] text-amber-300">🎙️ MENSAJE DE BACKSTAGE</p>
+                <p class="font-semibold text-sm text-white">Dedicatoria de voz para ti, Andri</p>
+                <div class="w-full sm:w-52 h-1.5 bg-zinc-800 rounded-full overflow-hidden mt-1.5">
+                  <div id="voice-progress-bar" class="h-full bg-gradient-to-r from-rose-400 to-amber-300 w-0 transition-all duration-150"></div>
+                </div>
+              </div>
+            </div>
+            <span id="voice-time-label" class="font-mono-tech text-xs text-amber-200 shrink-0">0:00 / 0:15</span>
+          </div>
+
+          <div class="mt-6 p-5 rounded-2xl bg-gradient-to-r from-amber-500/15 via-yellow-500/10 to-amber-500/15 border border-dashed border-amber-400 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div>
               <p id="coupon-title" class="font-tour text-2xl text-amber-300 tracking-wider"></p>
               <p id="coupon-desc" class="text-sm text-slate-300 mt-0.5"></p>
@@ -397,9 +414,13 @@
             <button id="encore-rewatch-story-btn" class="px-4 py-2.5 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/40 text-xs font-semibold text-amber-200 transition">
               🎬 Ver Historia (30s)
             </button>
-            <button id="download-vip-btn" class="px-6 py-3 rounded-xl bg-white hover:bg-amber-200 text-black font-bold text-sm flex items-center gap-2.5 transition shadow-xl">
+            <button id="download-collage-btn" class="px-5 py-3 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-300 hover:brightness-110 text-black font-bold text-xs sm:text-sm flex items-center gap-2 transition shadow-xl">
+              <i data-lucide="ticket" class="w-4 h-4"></i>
+              <span>Descargar Collage + Ticket (PNG)</span>
+            </button>
+            <button id="download-vip-btn" class="px-5 py-3 rounded-xl bg-white hover:bg-amber-200 text-black font-bold text-xs sm:text-sm flex items-center gap-2 transition shadow-xl">
               <i data-lucide="download" class="w-4 h-4"></i>
-              <span>Descargar Pase VIP (PNG)</span>
+              <span>Pase VIP (PNG)</span>
             </button>
           </div>
         </div>

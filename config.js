@@ -16,6 +16,7 @@ window.TOUR_CONFIG = {
     shutter: null,
     applause: null,
     heeHee: null,
+    backstageVoice: "./audio/Dedicatoria.aac",
   },
 
   setlist: {
@@ -281,7 +282,7 @@ window.TOUR_CONFIG = {
       magazine: "ROLLING STONE",
       headline: "¡EXCLUSIVA! CAPTADOS EN PLENA GIRA",
       date: "JUNTOS • EDICIÓN VIP",
-      anecdote: "Mi foto favorita de nosotros: contigo cualquier lugar se siente como primera fila del mejor concierto de mi vida."
+      anecdote: "Aunque te hagas la seria o la amargada, mi superpoder favorito en este mundo siempre será sacarte una sonrisa. Contigo cualquier día se siente como primera fila del mejor concierto de mi vida."
     },
     {
       id: "press-2",
@@ -289,7 +290,7 @@ window.TOUR_CONFIG = {
       magazine: "VOGUE & BILLBOARD",
       headline: "LA ESTRELLA PRINCIPAL DEL SHOW",
       date: "PORTADA OFICIAL",
-      anecdote: "Eres arte en cada detalle. No hace falta reflector cuando ya brillas con luz propia."
+      anecdote: "Por eso siempre te tomo fotos cuando estás descuidada: porque sin posar ni darte cuenta te ves absolutamente hermosa. No hace falta reflector cuando ya brillas con luz propia."
     },
     {
       id: "press-3",
@@ -313,7 +314,7 @@ window.TOUR_CONFIG = {
       magazine: "VANITY FAIR",
       headline: "EL ENCANTO QUE DETIENE EL ESTADIO",
       date: "VIP LOUNGE",
-      anecdote: "Tu sonrisa es literalmente mi canción favorita en repetición infinita."
+      anecdote: "Aunque te tapes la cara, tu silueta y tu cuerpo tienen esa presencia increíble que detiene cualquier estadio. Literalmente eres arte de pies a cabeza."
     },
     {
       id: "press-6",
