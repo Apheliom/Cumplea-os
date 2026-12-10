@@ -760,6 +760,23 @@
     ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
   }
 
+  function drawWrappedCenteredText(ctx, text, cx, y, maxWidth, lineHeight) {
+    const words = String(text).split(" ");
+    let line = "";
+    let curY = y;
+    for (let i = 0; i < words.length; i++) {
+      const test = line ? `${line} ${words[i]}` : words[i];
+      if (ctx.measureText(test).width > maxWidth && line) {
+        ctx.fillText(line, cx, curY);
+        line = words[i];
+        curY += lineHeight;
+      } else {
+        line = test;
+      }
+    }
+    if (line) ctx.fillText(line, cx, curY);
+  }
+
   async function downloadCollageTicketPng() {
     showToast("🎟️ Generando tu Collage + Golden Ticket...", 2500);
     const W = 1080, H = 1350;
@@ -890,15 +907,15 @@
     ctx.fillText(CFG.encore.coupon.title, W / 2, ty + 135);
 
     ctx.fillStyle = "#f8fafc";
-    ctx.font = "italic 22px Georgia, serif";
-    ctx.fillText(CFG.encore.coupon.description, W / 2, ty + 178);
+    ctx.font = "italic 20px Georgia, serif";
+    drawWrappedCenteredText(ctx, CFG.encore.coupon.description, W / 2, ty + 168, tw - 110, 26);
 
     ctx.fillStyle = "#fef08a";
-    ctx.font = "bold 24px monospace";
-    ctx.fillText(`INVITADA: ${CFG.honoreeName}  •  CÓDIGO: ${CFG.encore.coupon.code}`, W / 2, ty + 232);
+    ctx.font = "bold 22px monospace";
+    ctx.fillText(`INVITADA: ${CFG.honoreeName}  •  CÓDIGO: ${CFG.encore.coupon.code}`, W / 2, ty + 236);
 
     ctx.fillStyle = "#94a3b8";
-    ctx.font = "16px monospace";
+    ctx.font = "15px monospace";
     ctx.fillText("ALL ACCESS • VIP BIRTHDAY SOUVENIR • 2026", W / 2, ty + 272);
 
     const link = document.createElement("a");
