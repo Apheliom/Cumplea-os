@@ -45,7 +45,7 @@ window.TOUR_CONFIG = {
             message: "¡BOING! Así salía Michael disparado desde abajo del escenario en Jam."
           },
           mjReference: "Dangerous Tour Opener: MJ salía disparado desde abajo del escenario (The Toaster) y permanecía inmóvil 2 minutos frente a 70,000 fans.",
-          note: "Para arrancar este show contigo con toda la energía del mundo."
+          note: "Para arrancar este concierto contigo con toda la energía del mundo, mi amor. Así como en Jam todo empieza con un estallido imparable, desde que llegaste a mi vida encendiste cada uno de mis días con tu alegría y tu fuerza."
         },
         {
           id: "track-02",
@@ -69,7 +69,7 @@ window.TOUR_CONFIG = {
             message: "¡Cada paso tuyo ilumina la pista como las baldosas de Billie Jean!"
           },
           mjReference: "Motown 25 (1983): Aquí nació el mítico Moonwalk, el guante blanco de lentejuelas y el sombrero fedora negro.",
-          note: "Un clásico inmortal que brilla tanto como tú cuando entras a un lugar."
+          note: "Un clásico inmortal que detiene cualquier escenario, igual que tú cuando entras a un lugar y te robas todas las miradas. No importa cuántas canciones pasen ni cuántos años vengan, tú siempre vas a ser la estrella principal de mi vida."
         },
         {
           id: "track-03",
@@ -93,7 +93,7 @@ window.TOUR_CONFIG = {
             message: "⚡ ¡Chispas eléctricas de guitarra en pleno escenario!"
           },
           mjReference: "La icónica chaqueta roja con cierres y el solo de guitarra de Eddie Van Halen cambiaron la historia del pop y el rock.",
-          note: "Pura adrenalina y actitud imparable sobre el escenario."
+          note: "Pura adrenalina, guitarras y actitud imparable sobre el escenario, pero contigo aprendí que la verdadera fuerza está en el amor que nos tenemos. Pase lo que pase allá afuera, siempre vamos a superar cualquier reto tomados de la mano."
         },
         {
           id: "track-04",
@@ -117,7 +117,7 @@ window.TOUR_CONFIG = {
             message: "🪙 *Clink!* Moneda perfecta directo a la rockola del Club 30s."
           },
           mjReference: "El traje blanco estilo años 30 y la inclinación antigravedad de 45° patentada por el propio Michael Jackson.",
-          note: "Estilo impecable de principio a fin… justo como tú."
+          note: "Estilo impecable de principio a fin, desafiando incluso la gravedad como en esta canción. Así me tienes tú, Andri: completamente enamorado, sin entender cómo logras hacer que todo a tu alrededor se vea tan perfecto con solo sonreír."
         },
         {
           id: "track-05",
@@ -141,7 +141,7 @@ window.TOUR_CONFIG = {
             message: "🌕 ¡Auuuu! ¡Las luces de Thriller toman el estadio por unos segundos!"
           },
           mjReference: "El videoclip más famoso de la historia (14 minutos dirigidos por John Landis) y el álbum más vendido de todos los tiempos.",
-          note: "El clímax absoluto del primer acto antes de pasar a lo nuestro."
+          note: "El clímax absoluto del primer acto y una noche llena de magia que jamás se olvida. Contigo hasta las noches más oscuras se vuelven una aventura increíble, porque a tu lado todo da menos miedo y se disfruta el doble."
         }
       ]
     },
@@ -171,7 +171,7 @@ window.TOUR_CONFIG = {
             message: "✨ Miles de luces cálidas encendidas solo para ti, Andri."
           },
           mjReference: "En sus giras, Michael detenía el estadio completo para cantar un medley acústico recordando sus inicios con sus hermanos.",
-          note: "Mi promesa para ti: siempre voy a estar ahí, en cada paso y cada sueño."
+          note: "Esta canción es mi promesa sincera para ti, mi amor: siempre voy a estar ahí para escucharte, cuidarte, celebrar tus logros y abrazarte cuando lo necesites. En cada paso y cada sueño, nunca vas a caminar sola."
         },
         {
           id: "track-07",
@@ -195,7 +195,7 @@ window.TOUR_CONFIG = {
             message: "🏺 Lluvia de oro egipcio por todos nuestros momentos inolvidables."
           },
           mjReference: "Ambientado en el Antiguo Egipto con Eddie Murphy e Iman, es uno de los cortometrajes más icónicos de la era Dangerous.",
-          note: "Por cada recuerdo inolvidable que hemos construido juntos y los que faltan."
+          note: "Por cada risa, cada salida y cada recuerdo inolvidable que hemos construido juntos hasta hoy. Si pudiera volver en el tiempo mil veces, en todas volvería a elegirte y a vivir contigo cada instante."
         },
         {
           id: "track-08",
@@ -219,7 +219,7 @@ window.TOUR_CONFIG = {
             message: "💙 ¡Así late mi corazón cada vez que me sonríes!"
           },
           mjReference: "La camisa azul eléctrica abierta sobre camiseta blanca y esa coreografía llena de coquetería y ritmo.",
-          note: "Por cómo iluminas mis días y la forma tan especial en que me haces sentir."
+          note: "Por cómo iluminas mis días y por esa forma tan única y mágica en la que me haces sentir con solo mirarme. Tienes ese encanto que me hace sonreír sin darme cuenta cada vez que pienso en ti."
         },
         {
           id: "track-09",
@@ -243,7 +243,7 @@ window.TOUR_CONFIG = {
             message: "🪞 En el espejo siempre se refleja la mujer más increíble del mundo."
           },
           mjReference: "El cierre espiritual de la gira Bad: coro góspel, luces blancas y Michael de rodillas pidiendo un mundo mejor.",
-          note: "Para desearte un nuevo año lleno de metas cumplidas, paz y muchísima felicidad."
+          note: "Cuando miro al futuro solo quiero seguir creciendo a tu lado y ser cada día una mejor versión de mí para hacerte feliz. Te deseo un nuevo año de vida lleno de metas cumplidas, paz y muchísima luz, mi amor."
         },
         {
           id: "track-10",
@@ -267,7 +267,7 @@ window.TOUR_CONFIG = {
             message: "🤖 *Bzzzt!* El famoso paso robótico de MJ en Human Nature en vivo."
           },
           mjReference: "Una de las baladas favoritas de MJ en vivo: atmósfera nocturna, sintetizadores suaves y el famoso robot freeze en el escenario.",
-          note: "El cierre perfecto de la noche. Escúchala completa para pasar a tu Galería Polaroid y tu Encore final.",
+          note: "El cierre perfecto de nuestra noche bajo las estrellas, porque quererte se siente tan natural como respirar. Escúchala completa, mi vida, para descubrir la sorpresa final que preparé especialmente para tu 18 de diciembre.",
           unlocksEncore: true
         }
       ]
