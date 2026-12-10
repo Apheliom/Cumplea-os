@@ -296,12 +296,59 @@
               🔁 Repetir Historia
             </button>
             <button id="encore-skip-to-letter-btn" class="px-5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-black font-bold text-xs transition shadow-lg">
-              💌 Ver Carta Final →
+              🎁 Abrir Regalo Final →
             </button>
           </div>
         </div>
 
-        <!-- Carta Final (se revela al terminar los 30s o al pulsar "Ver Carta Final") -->
+        <!-- Cajita Feliz Temática de Michael Jackson (sin marcas, requiere 5 clics para abrir) -->
+        <div id="encore-happy-box-stage" class="hidden rounded-3xl p-6 sm:p-10 bg-black/80 backdrop-blur-xl border-2 border-amber-400/50 shadow-[0_0_60px_rgba(212,175,55,0.22)] text-center">
+          <span class="font-mono-tech text-[10px] uppercase tracking-[0.25em] text-amber-400">CAJITA VIP • EDICIÓN KING OF POP</span>
+          <h3 class="font-tour text-3xl sm:text-4xl text-white mt-1">¡TOCA LA CAJITA PARA ABRIR TU REGALO!</h3>
+          <p id="happy-box-hint" class="font-dedication italic text-lg text-amber-200/90 mt-1 mb-6">
+            Necesita varios toques mágicos para liberar la sorpresa (0 / 5)
+          </p>
+
+          <button id="happy-box-btn" type="button" class="relative mx-auto block group focus:outline-none cursor-pointer transition-transform hover:scale-105 active:scale-95">
+            <svg id="happy-box-svg" class="w-56 h-64 sm:w-64 sm:h-72 mx-auto drop-shadow-[0_18px_35px_rgba(239,68,68,0.4)]" viewBox="0 0 220 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Tapa / Asas arqueadas doradas (sin marca) -->
+              <g id="happy-box-lid" class="origin-bottom transition-transform duration-300">
+                <path d="M55 72 C55 24, 95 24, 110 56 C125 24, 165 24, 165 72" stroke="#FACC15" stroke-width="12" stroke-linecap="round" fill="none"/>
+                <path d="M35 76 L185 76 L175 46 L45 46 Z" fill="#B91C1C" stroke="#FACC15" stroke-width="4" stroke-linejoin="round"/>
+                <!-- Estrella dorada en la tapa -->
+                <polygon points="110,51 113,59 122,59 115,64 118,72 110,67 102,72 105,64 98,59 107,59" fill="#FEF08A"/>
+              </g>
+
+              <!-- Cuerpo trapecio rojo clásico estilo Cajita Feliz + temática MJ -->
+              <path d="M32 78 L188 78 L172 225 L48 225 Z" fill="url(#boxRedGrad)" stroke="#FACC15" stroke-width="4" stroke-linejoin="round"/>
+              <!-- Franja negra y dorada estilo cinturón MJ -->
+              <path d="M40 155 L180 155 L177 175 L43 175 Z" fill="#09090B" stroke="#FACC15" stroke-width="2.5"/>
+              <rect x="98" y="153" width="24" height="24" rx="4" fill="#FACC15" stroke="#78350F" stroke-width="2"/>
+
+              <!-- Emblema central: Sombrero Fedora + Guante Blanco -->
+              <ellipse cx="110" cy="126" rx="34" ry="8" fill="#09090B" stroke="#FACC15" stroke-width="2"/>
+              <path d="M88 124 L94 98 L126 98 L132 124 Z" fill="#18181B" stroke="#FACC15" stroke-width="2"/>
+              <rect x="91" y="114" width="38" height="5" fill="#FACC15"/>
+
+              <!-- Texto VIP -->
+              <text x="110" y="205" text-anchor="middle" fill="#FEF08A" font-family="Bebas Neue, sans-serif" font-size="22" letter-spacing="3">ANDRI VIP</text>
+
+              <defs>
+                <linearGradient id="boxRedGrad" x1="32" y1="78" x2="188" y2="225" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#EF4444"/>
+                  <stop offset="55%" stop-color="#DC2626"/>
+                  <stop offset="100%" stop-color="#991B1B"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </button>
+
+          <div class="w-48 h-2 bg-zinc-800 rounded-full overflow-hidden mx-auto mt-4">
+            <div id="happy-box-progress" class="h-full bg-gradient-to-r from-amber-400 to-rose-400 w-0 transition-all duration-200"></div>
+          </div>
+        </div>
+
+        <!-- Carta Final (emerge desde la cajita al completar los 5 clics) -->
         <div id="encore-letter-container" class="hidden rounded-3xl p-7 sm:p-10 bg-gradient-to-b from-zinc-900/95 to-black/95 backdrop-blur-xl border-2 border-amber-400/60 shadow-[0_0_65px_rgba(212,175,55,0.25)]">
           <div class="text-center border-b border-amber-400/20 pb-5 mb-6">
             <span id="encore-badge" class="font-mono-tech text-[11px] uppercase tracking-[0.3em] text-amber-400">FINAL ENCORE • CARTA PARA MI NOVIA</span>

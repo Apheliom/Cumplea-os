@@ -563,7 +563,8 @@
       state.maxUnlockedLevel = TOTAL_LEVELS - 1;
       goToLevel(TOTAL_LEVELS - 1, "next");
     });
-    document.getElementById("encore-skip-to-letter-btn")?.addEventListener("click", revealEncoreLetter);
+    document.getElementById("encore-skip-to-letter-btn")?.addEventListener("click", showEncoreHappyBox);
+    document.getElementById("happy-box-btn")?.addEventListener("click", handleHappyBoxClick);
     document.getElementById("encore-story-replay-btn")?.addEventListener("click", playEncoreRomanticStory);
     document.getElementById("encore-rewatch-story-btn")?.addEventListener("click", playEncoreRomanticStory);
 
@@ -1612,17 +1613,88 @@
   }
 
   let encoreStoryRaf = null;
+  let happyBoxClicks = 0;
+  const HAPPY_BOX_REQUIRED = 5;
+
+  function showEncoreHappyBox() {
+    if (encoreStoryRaf) cancelAnimationFrame(encoreStoryRaf);
+    encoreStoryRaf = null;
+    document.getElementById("encore-story-stage")?.classList.add("hidden");
+    document.getElementById("encore-letter-container")?.classList.add("hidden");
+    const boxStage = document.getElementById("encore-happy-box-stage");
+    if (boxStage) boxStage.classList.remove("hidden");
+
+    happyBoxClicks = 0;
+    const svg = document.getElementById("happy-box-svg");
+    const lid = document.getElementById("happy-box-lid");
+    if (svg) svg.classList.remove("happy-box-open", "happy-box-shake");
+    if (lid) lid.style.transform = "";
+    const hint = document.getElementById("happy-box-hint");
+    if (hint) hint.textContent = "Necesita varios toques mágicos para liberar la sorpresa (0 / 5)";
+    const prog = document.getElementById("happy-box-progress");
+    if (prog) prog.style.width = "0%";
+  }
+
+  function handleHappyBoxClick() {
+    if (happyBoxClicks >= HAPPY_BOX_REQUIRED) return;
+    happyBoxClicks += 1;
+
+    const svg = document.getElementById("happy-box-svg");
+    const lid = document.getElementById("happy-box-lid");
+    const hint = document.getElementById("happy-box-hint");
+    const prog = document.getElementById("happy-box-progress");
+
+    if (prog) prog.style.width = ((happyBoxClicks / HAPPY_BOX_REQUIRED) * 100) + "%";
+    if (lid) lid.style.transform = `rotate(${-happyBoxClicks * 6}deg) translateY(${-happyBoxClicks * 3}px)`;
+
+    playShortTone(380 + happyBoxClicks * 95, 580 + happyBoxClicks * 110, "triangle", 0.18);
+
+    if (svg) {
+      svg.classList.remove("happy-box-shake");
+      void svg.offsetWidth;
+      svg.classList.add("happy-box-shake");
+    }
+
+    if (window.confetti) {
+      window.confetti({
+        particleCount: 18 + happyBoxClicks * 8,
+        spread: 55,
+        origin: { y: 0.65 },
+        colors: ["#facc15", "#ef4444", "#ffffff"]
+      });
+    }
+
+    if (happyBoxClicks < HAPPY_BOX_REQUIRED) {
+      const msgs = [
+        "¡Algo brilla adentro...! (1 / 5)",
+        "¡Sigue tocando, ya casi cede la tapa! (2 / 5)",
+        "¡Se escuchan aplausos del estadio! (3 / 5)",
+        "¡Un toque más para abrir la Cajita VIP! (4 / 5)"
+      ];
+      if (hint) hint.textContent = msgs[happyBoxClicks - 1];
+    } else {
+      if (hint) hint.textContent = "✨ ¡SORPRESA LIBERADA! (5 / 5)";
+      if (svg) svg.classList.add("happy-box-open");
+      setTimeout(revealEncoreLetter, 650);
+    }
+  }
+
   function revealEncoreLetter() {
     if (encoreStoryRaf) cancelAnimationFrame(encoreStoryRaf);
     encoreStoryRaf = null;
     document.getElementById("encore-story-stage")?.classList.add("hidden");
+    document.getElementById("encore-happy-box-stage")?.classList.add("hidden");
     const letter = document.getElementById("encore-letter-container");
-    if (letter) letter.classList.remove("hidden");
+    if (letter) {
+      letter.classList.remove("hidden", "letter-emerge");
+      void letter.offsetWidth;
+      letter.classList.add("letter-emerge");
+    }
     playApplauseSound();
     if (window.confetti) {
       window.confetti({
-        particleCount: 150,
-        spread: 95,
+        particleCount: 160,
+        spread: 100,
         origin: { y: 0.6 },
         colors: ["#f9e27d", "#d4af37", "#ffffff", "#00d2ff"],
       });
@@ -1637,6 +1709,7 @@
 
     storyStage.classList.remove("hidden");
     if (letter) letter.classList.add("hidden");
+    document.getElementById("encore-happy-box-stage")?.classList.add("hidden");
 
     canvas.width = canvas.clientWidth || 720;
     const isMobE = canvas.width < 520;
@@ -1659,7 +1732,7 @@
       '"Desde el primer segundo en que te vi, el estadio entero se quedó en silencio..."',
       '"No hicieron falta mil palabras; bastó tu sonrisa para cambiar mi mundo."',
       '"Contigo, cada día se siente como vivir mi canción favorita en primera fila."',
-      '"Feliz 17 de diciembre, Andri. Te amo para siempre."'
+      '"Feliz 18 de diciembre, Andri. Te amo para siempre."'
     ];
 
     function loop(now) {
@@ -1750,7 +1823,7 @@
       updateAndDrawParticles(ctx, particles, 0.22);
 
       if (elapsed >= TOTAL_MS) {
-        revealEncoreLetter();
+        showEncoreHappyBox();
         return;
       }
       encoreStoryRaf = requestAnimationFrame(loop);
