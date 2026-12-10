@@ -1732,7 +1732,7 @@
       '"Desde el primer segundo en que te vi, el estadio entero se quedó en silencio..."',
       '"No hicieron falta mil palabras; bastó tu sonrisa para cambiar mi mundo."',
       '"Contigo, cada día se siente como vivir mi canción favorita en primera fila."',
-      '"Feliz 18 de diciembre, Andri. Te amo para siempre."'
+      '"Feliz 18 de diciembre, Andri. Te amo para siempre... ¡y te amo tanto como Michael a Bubbles!"'
     ];
 
     function loop(now) {

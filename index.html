@@ -310,31 +310,54 @@
           </p>
 
           <button id="happy-box-btn" type="button" class="relative mx-auto block group focus:outline-none cursor-pointer transition-transform hover:scale-105 active:scale-95">
-            <svg id="happy-box-svg" class="w-56 h-64 sm:w-64 sm:h-72 mx-auto drop-shadow-[0_18px_35px_rgba(239,68,68,0.4)]" viewBox="0 0 220 250" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- Tapa / Asas arqueadas doradas (sin marca) -->
+            <svg id="happy-box-svg" class="w-60 h-72 sm:w-68 sm:h-80 mx-auto drop-shadow-[0_18px_35px_rgba(239,68,68,0.45)]" viewBox="0 0 240 270" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Tapa / Asas arqueadas estilo Cajita Feliz (sin marca comercial) -->
               <g id="happy-box-lid" class="origin-bottom transition-transform duration-300">
-                <path d="M55 72 C55 24, 95 24, 110 56 C125 24, 165 24, 165 72" stroke="#FACC15" stroke-width="12" stroke-linecap="round" fill="none"/>
-                <path d="M35 76 L185 76 L175 46 L45 46 Z" fill="#B91C1C" stroke="#FACC15" stroke-width="4" stroke-linejoin="round"/>
-                <!-- Estrella dorada en la tapa -->
-                <polygon points="110,51 113,59 122,59 115,64 118,72 110,67 102,72 105,64 98,59 107,59" fill="#FEF08A"/>
+                <!-- Doble arco dorado característico del asa -->
+                <path d="M58 84 C58 20, 114 20, 120 68 C126 20, 182 20, 182 84" stroke="#FACC15" stroke-width="15" stroke-linecap="round" fill="none"/>
+                <path d="M58 84 C58 20, 114 20, 120 68 C126 20, 182 20, 182 84" stroke="#FEF08A" stroke-width="4" stroke-linecap="round" fill="none"/>
+                <!-- Pliegues triangulares laterales de la tapa -->
+                <path d="M34 88 L56 54 L80 88 Z" fill="#991B1B" stroke="#FACC15" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M206 88 L184 54 L160 88 Z" fill="#991B1B" stroke="#FACC15" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M46 88 L194 88 L182 54 L58 54 Z" fill="#DC2626" stroke="#FACC15" stroke-width="3.5" stroke-linejoin="round"/>
+                <!-- Sombrero Fedora de Michael Jackson posado arriba -->
+                <ellipse cx="120" cy="54" rx="44" ry="9" fill="#09090B" stroke="#FACC15" stroke-width="2.5"/>
+                <path d="M92 52 L100 22 L140 22 L148 52 Z" fill="#18181B" stroke="#FACC15" stroke-width="2.5"/>
+                <rect x="95" y="42" width="50" height="6" fill="#FACC15"/>
               </g>
 
-              <!-- Cuerpo trapecio rojo clásico estilo Cajita Feliz + temática MJ -->
-              <path d="M32 78 L188 78 L172 225 L48 225 Z" fill="url(#boxRedGrad)" stroke="#FACC15" stroke-width="4" stroke-linejoin="round"/>
-              <!-- Franja negra y dorada estilo cinturón MJ -->
-              <path d="M40 155 L180 155 L177 175 L43 175 Z" fill="#09090B" stroke="#FACC15" stroke-width="2.5"/>
-              <rect x="98" y="153" width="24" height="24" rx="4" fill="#FACC15" stroke="#78350F" stroke-width="2"/>
+              <!-- Cuerpo rojo trapecio estilo Cajita Feliz -->
+              <path d="M32 90 L208 90 L188 248 L52 248 Z" fill="url(#boxRedGrad)" stroke="#FACC15" stroke-width="4" stroke-linejoin="round"/>
+              <!-- Brillo lateral 3D de la caja -->
+              <path d="M38 94 L62 94 L72 244 L54 244 Z" fill="rgba(255,255,255,0.12)"/>
 
-              <!-- Emblema central: Sombrero Fedora + Guante Blanco -->
-              <ellipse cx="110" cy="126" rx="34" ry="8" fill="#09090B" stroke="#FACC15" stroke-width="2"/>
-              <path d="M88 124 L94 98 L126 98 L132 124 Z" fill="#18181B" stroke="#FACC15" stroke-width="2"/>
-              <rect x="91" y="114" width="38" height="5" fill="#FACC15"/>
+              <!-- Carita amigable estilo Cajita Feliz con gafas aviador MJ y gran sonrisa -->
+              <g>
+                <!-- Ojos brillantes tras gafas -->
+                <rect x="70" y="118" width="38" height="22" rx="8" fill="#09090B" stroke="#FACC15" stroke-width="3"/>
+                <rect x="132" y="118" width="38" height="22" rx="8" fill="#09090B" stroke="#FACC15" stroke-width="3"/>
+                <line x1="108" y1="126" x2="132" y2="126" stroke="#FACC15" stroke-width="4"/>
+                <line x1="76" y1="124" x2="90" y2="124" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+                <line x1="138" y1="124" x2="152" y2="124" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+                <!-- Gran sonrisa blanca/dorada -->
+                <path d="M74 156 Q120 198 166 156 Q120 174 74 156 Z" fill="#FFFFFF" stroke="#FACC15" stroke-width="3" stroke-linejoin="round"/>
+              </g>
 
-              <!-- Texto VIP -->
-              <text x="110" y="205" text-anchor="middle" fill="#FEF08A" font-family="Bebas Neue, sans-serif" font-size="22" letter-spacing="3">ANDRI VIP</text>
+              <!-- Guante blanco con lentejuelas saludando a un costado -->
+              <g transform="translate(186, 152) rotate(12)">
+                <rect x="0" y="14" width="22" height="20" rx="6" fill="#FFFFFF" stroke="#09090B" stroke-width="2.5"/>
+                <rect x="2" y="0" width="5" height="16" rx="2.5" fill="#FFFFFF" stroke="#09090B" stroke-width="2"/>
+                <rect x="8" y="-2" width="5" height="18" rx="2.5" fill="#FFFFFF" stroke="#09090B" stroke-width="2"/>
+                <rect x="14" y="2" width="5" height="14" rx="2.5" fill="#FFFFFF" stroke="#09090B" stroke-width="2"/>
+                <circle cx="8" cy="22" r="2" fill="#38BDF8"/>
+                <circle cx="15" cy="25" r="2" fill="#FACC15"/>
+              </g>
+
+              <!-- Cinta dorada inferior -->
+              <text x="120" y="226" text-anchor="middle" fill="#FEF08A" font-family="Bebas Neue, sans-serif" font-size="24" letter-spacing="3">ANDRI VIP</text>
 
               <defs>
-                <linearGradient id="boxRedGrad" x1="32" y1="78" x2="188" y2="225" gradientUnits="userSpaceOnUse">
+                <linearGradient id="boxRedGrad" x1="32" y1="90" x2="208" y2="248" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stop-color="#EF4444"/>
                   <stop offset="55%" stop-color="#DC2626"/>
                   <stop offset="100%" stop-color="#991B1B"/>
